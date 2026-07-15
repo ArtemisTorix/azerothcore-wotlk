@@ -878,6 +878,15 @@ void Player::RewardQuest(Quest const* quest, uint32 reward, Object* questGiver, 
     UpdateAreaDependentAuras(GetAreaId());
 
     sScriptMgr->OnPlayerCompleteQuest(this, quest);
+
+    sScriptMgr->OnPlayerCompleteQuest(this, quest);
+
+    if (getClass() == CLASS_DEATH_KNIGHT &&
+        (quest_id == 13188 || quest_id == 13189))
+    {
+        GiveLevel(1);
+        SetUInt32Value(PLAYER_XP, 0);
+    }
 }
 
 void Player::SetRewardedQuest(uint32 quest_id)

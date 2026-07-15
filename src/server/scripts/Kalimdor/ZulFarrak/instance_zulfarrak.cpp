@@ -499,17 +499,17 @@ class spell_zulfarrak_summon_zulfarrak_zombies : public SpellScript
 
     void HandleSummon(SpellEffIndex effIndex)
     {
-        Creature* trigger = GetCaster()->ToCreature();
-        if (!trigger)
+        Unit* caster = GetCaster();
+        if (!caster)
             return;
 
         WorldLocation const* dest = GetExplTargetDest();
         if (!dest)
             return;
 
-        if (effIndex == EFFECT_0)
+        if (effIndex == EFFECT_0 && caster->GetMapId() == MAP_ZUL_FARRAK)
         {
-            if (InstanceScript* instance = trigger->GetInstanceScript())
+            if (InstanceScript* instance = caster->GetInstanceScript())
             {
                 auto* zf = static_cast<instance_zulfarrak::instance_zulfarrak_InstanceMapScript*>(instance);
 
@@ -521,22 +521,20 @@ class spell_zulfarrak_summon_zulfarrak_zombies : public SpellScript
                     return;
                 }
             }
+        }
 
-            // Original AzerothCore summon chance.
+        if (effIndex == EFFECT_0)
+        {
             if (roll_chance_i(30))
             {
-                PreventHitDefaultEffect(EFFECT_0);
+                PreventHitDefaultEffect(effIndex);
                 return;
             }
         }
-        else
+        else if (roll_chance_i(40))
         {
-            // Original AzerothCore summon chance.
-            if (roll_chance_i(40))
-            {
-                PreventHitDefaultEffect(EFFECT_1);
-                return;
-            }
+            PreventHitDefaultEffect(effIndex);
+            return;
         }
     }
 
